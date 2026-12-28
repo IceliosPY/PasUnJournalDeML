@@ -30,4 +30,4 @@ resume: "Quelques phrases pour présenter le texte."
 Écrivez le texte ici, avec les titres, les citations et les liens en Markdown.
 ```
 
-Les catégories disponibles sont `Politique` et `Sociologie`. L’accueil présente les textes du plus récent au plus ancien. Reconstruisez le site après avoir ajouté ou modifié un fichier.
+Les catégories disponibles sont `Politique` et `Sociologie`. La date est facultative. L’accueil présente les textes datés du plus récent au plus ancien, suivis des textes sans date. Reconstruisez le site après avoir ajouté ou modifié un fichier.

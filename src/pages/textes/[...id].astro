@@ -26,7 +26,7 @@ const { Content } = await render(texte);
     <header class="lecture-entete">
       <p class="meta-texte">
         <span class="rubrique">{data.categorie}</span>
-        <time datetime={dateISO(data.date)}>{dateLisible(data.date)}</time>
+        {data.date && <time datetime={dateISO(data.date)}>{dateLisible(data.date)}</time>}
       </p>
       <h1>{data.titre}</h1>
       <p class="lecture-resume">{data.resume}</p>

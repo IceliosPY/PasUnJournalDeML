@@ -5,10 +5,11 @@ import photo from '../assets/place.webp';
 import Site from '../layouts/Site.astro';
 import { dateISO, dateLisible } from '../lib/dates';
 
-const textes = (await getCollection('textes')).sort(
-  (a, b) => b.data.date.getTime() - a.data.date.getTime()
-    || a.data.titre.localeCompare(b.data.titre, 'fr'),
-);
+const textes = (await getCollection('textes')).sort((a, b) => {
+  const dateA = a.data.date?.getTime() ?? Number.NEGATIVE_INFINITY;
+  const dateB = b.data.date?.getTime() ?? Number.NEGATIVE_INFINITY;
+  return dateA === dateB ? a.data.titre.localeCompare(b.data.titre, 'fr') : dateB - dateA;
+});
 ---
 
 <Site>
@@ -54,7 +55,7 @@ const textes = (await getCollection('textes')).sort(
               <article>
                 <p class="meta-texte">
                   <span class="rubrique">{data.categorie}</span>
-                  <time datetime={dateISO(data.date)}>{dateLisible(data.date)}</time>
+                  {data.date && <time datetime={dateISO(data.date)}>{dateLisible(data.date)}</time>}
                 </p>
                 <h3><a href={`/textes/${id}/`}>{data.titre}</a></h3>
                 <p class="resume-texte">{data.resume}</p>

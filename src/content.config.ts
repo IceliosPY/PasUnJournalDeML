@@ -6,7 +6,7 @@ const textes = defineCollection({
   loader: glob({ base: './src/content/textes', pattern: '**/*.md' }),
   schema: z.object({
     titre: z.string().trim().min(1),
-    date: z.coerce.date(),
+    date: z.coerce.date().optional(),
     categorie: z.enum(['Politique', 'Sociologie']),
     resume: z.string().trim().min(1),
   }),
