@@ -1,0 +1,38 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import { dateISO, dateLisible } from '../../lib/dates';
+
+export async function getStaticPaths() {
+  return (await getCollection('textes')).map((texte) => ({
+    params: { id: texte.id },
+    props: { texte },
+  }));
+}
+
+interface Props {
+  texte: CollectionEntry<'textes'>;
+}
+
+const { texte } = Astro.props;
+const { data } = texte;
+const { Content } = await render(texte);
+---
+
+<Site titre={`${data.titre} · Pas un journal de ML`} description={data.resume}>
+  <article class="lecture">
+    <a class="lien-nav retour-archives" href="/#textes"><span aria-hidden="true">←</span> Tous les textes</a>
+    <header class="lecture-entete">
+      <p class="meta-texte">
+        <span class="rubrique">{data.categorie}</span>
+        <time datetime={dateISO(data.date)}>{dateLisible(data.date)}</time>
+      </p>
+      <h1>{data.titre}</h1>
+      <p class="lecture-resume">{data.resume}</p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Site>
