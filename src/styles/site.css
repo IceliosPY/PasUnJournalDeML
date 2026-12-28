@@ -1,12 +1,15 @@
 :root {
-  color-scheme: light;
-  --texte: #222;
-  --secondaire: #595959;
-  --filet: #dedede;
+  color-scheme: dark;
+  --fond: #101010;
+  --texte: #f5f5f2;
+  --secondaire: #bdbdb9;
+  --filet: #484848;
+  --marge: clamp(1.125rem, 4vw, 4rem);
+  --sans: system-ui, sans-serif;
   --serif: Georgia, 'Times New Roman', serif;
   color: var(--texte);
-  background: #fff;
-  font: 100%/1.55 system-ui, sans-serif;
+  background: var(--fond);
+  font: 100%/1.55 var(--sans);
 }
 
 * {
@@ -22,9 +25,9 @@ body {
 }
 
 main {
-  width: min(calc(100% - 2.5rem), 42rem);
+  width: min(calc(100% - var(--marge) - var(--marge)), 74rem);
   margin-inline: auto;
-  padding-block: clamp(2rem, 7vw, 5rem) 4rem;
+  padding-block: clamp(1.25rem, 3vw, 2.625rem) 4rem;
 }
 
 a {
@@ -48,7 +51,7 @@ a:hover {
   inset: 0.75rem auto auto 0.75rem;
   transform: translateY(calc(-100% - 1rem));
   padding: 0.6rem 0.8rem;
-  background: #fff;
+  background: var(--fond);
 }
 
 .lien-evitement:focus {
@@ -57,27 +60,57 @@ a:hover {
 
 h1 {
   margin: 0;
-  font: 400 clamp(2rem, 4.5vw, 2.75rem)/1.15 var(--serif);
-  letter-spacing: -0.02em;
+  font: 700 clamp(2.1rem, 5vw, 3.6rem)/1.07 var(--sans);
+  letter-spacing: -0.045em;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
 
+.presentation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1.5rem;
+  padding-block-end: 0.85rem;
+  border-block-end: 1px solid var(--filet);
+}
+
+.presentation h1 {
+  font-size: clamp(1.6rem, 3.1vw, 2.35rem);
+}
+
 .presentation p {
-  margin: 0.55rem 0 0;
+  margin: 0;
   color: var(--secondaire);
+  font-size: 0.875rem;
 }
 
 .archives {
-  margin-block-start: 2rem;
+  margin-block-start: clamp(1.75rem, 4vw, 3.25rem);
   scroll-margin-block-start: 1rem;
+}
+
+.archives-entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.25rem;
+  padding-block-end: 0.55rem;
+  border-block-end: 1px solid var(--filet);
+}
+
+.archives-entete h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 650;
 }
 
 .filtres {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.25rem;
-  margin-block-end: 0.45rem;
 }
 
 .filtres button {
@@ -102,20 +135,45 @@ h1 {
   font-weight: 600;
 }
 
+.archives-corps {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.4rem, 4.5vw, 4rem);
+  padding-block-start: clamp(1.1rem, 3vw, 1.9rem);
+}
+
+.trame {
+  overflow: hidden;
+  aspect-ratio: 1.3;
+  border: 1px solid var(--filet);
+  background: #000;
+}
+
+.trame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .liste-textes {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.ligne-texte,
-.archives-vides {
-  padding-block: 1.1rem;
+.ligne-texte {
+  padding-block-end: 1.4rem;
+}
+
+.ligne-texte:not([hidden]) ~ .ligne-texte:not([hidden]) {
+  padding-block-start: 1.4rem;
   border-block-start: 1px solid var(--filet);
 }
 
 .archives-vides {
-  margin: 0;
+  margin: 1.1rem 0 0;
   color: var(--secondaire);
 }
 
@@ -128,24 +186,66 @@ h1 {
   font-size: 0.875rem;
 }
 
-.ligne-texte h2 {
-  margin: 0.35rem 0 0;
-  font: 400 clamp(1.45rem, 3.2vw, 1.85rem)/1.2 var(--serif);
+.meta-texte span {
+  font-size: 0.8rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.ligne-texte h3 {
+  margin: 0.6rem 0 0;
+  font: 700 clamp(1.95rem, 3.9vw, 3.55rem)/1.07 var(--sans);
+  letter-spacing: -0.045em;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
 
+.ligne-texte h3 a {
+  text-decoration: none;
+}
+
+.ligne-texte h3 a:hover,
+.ligne-texte h3 a:focus-visible {
+  text-decoration: underline;
+}
+
+.fleche-texte {
+  color: var(--secondaire);
+  font-size: 0.58em;
+  white-space: nowrap;
+}
+
 .resume-texte,
 .lecture-resume {
-  margin: 0.55rem 0 0;
+  margin: 0.85rem 0 0;
   color: var(--secondaire);
+  font: 400 clamp(1.08rem, 1.8vw, 1.28rem)/1.45 var(--serif);
   overflow-wrap: anywhere;
+}
+
+.lecture {
+  max-inline-size: 44rem;
+  margin-inline: auto;
 }
 
 .retour-archives,
 .lecture-pied {
   color: var(--secondaire);
   font-size: 0.875rem;
+}
+
+@media (max-width: 720px) {
+  .archives-corps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ligne-texte:last-child {
+    padding-block-end: 0;
+  }
+
+  .trame {
+    aspect-ratio: 1.55;
+  }
 }
 
 .lecture-entete {
