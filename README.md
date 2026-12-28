@@ -1,4 +1,4 @@
-# Pas un journal de ML
+# position colon
 
 Site de lecture pour des textes politiques et sociologiques.
 
