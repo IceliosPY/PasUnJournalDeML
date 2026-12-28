@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import photo from '../assets/place.webp';
 import Site from '../layouts/Site.astro';
+import { lienSite } from '../lib/chemins';
 import { dateISO, dateLisible } from '../lib/dates';
 
 const textes = (await getCollection('textes')).sort((a, b) => {
@@ -57,7 +58,7 @@ const textes = (await getCollection('textes')).sort((a, b) => {
                   <span class="rubrique">{data.categorie}</span>
                   {data.date && <time datetime={dateISO(data.date)}>{dateLisible(data.date)}</time>}
                 </p>
-                <h3><a href={`/textes/${id}/`}>{data.titre}</a></h3>
+                <h3><a href={lienSite(`textes/${id}/`)}>{data.titre}</a></h3>
                 <p class="resume-texte">{data.resume}</p>
               </article>
             </li>

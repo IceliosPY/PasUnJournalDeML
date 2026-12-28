@@ -31,3 +31,7 @@ resume: "Quelques phrases pour présenter le texte."
 ```
 
 Les catégories disponibles sont `Politique` et `Sociologie`. La date est facultative. L’accueil présente les textes datés du plus récent au plus ancien, suivis des textes sans date. Reconstruisez le site après avoir ajouté ou modifié un fichier.
+
+## Publication
+
+GitHub Pages utilise la source **GitHub Actions** dans les paramètres du dépôt. Le déploiement se lance après chaque envoi sur `main` et compile le site avec l’adresse fournie par GitHub Pages.
