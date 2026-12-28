@@ -1,7 +1,5 @@
 ---
-import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
-import photo from '../assets/place.webp';
 import Site from '../layouts/Site.astro';
 import { lienSite } from '../lib/chemins';
 import { dateISO, dateLisible } from '../lib/dates';
@@ -11,87 +9,64 @@ const textes = (await getCollection('textes')).sort((a, b) => {
   const dateB = b.data.date?.getTime() ?? Number.NEGATIVE_INFINITY;
   return dateA === dateB ? a.data.titre.localeCompare(b.data.titre, 'fr') : dateB - dateA;
 });
+const categories = [...new Set(textes.map(({ data }) => data.categorie))].sort();
 ---
 
 <Site>
-  <section class="cadre ouverture" aria-labelledby="titre">
-    <div class="ouverture-texte">
-      <p class="rubrique">Politique et sociologie</p>
-      <h1 id="titre">Pas un<br /><em>journal.</em></h1>
-      <p class="presentation">Un espace de publication pour les textes de&nbsp;ML.</p>
-      <a class="lien-nav ouverture-lien" href="#textes">
-        Parcourir les textes <span aria-hidden="true">↓</span>
-      </a>
-    </div>
-    <div class="ouverture-photo">
-      <Image
-        src={photo}
-        alt=""
-        widths={[480, 720, 960, 1200]}
-        sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1300px) 50vw, 650px"
-        loading="eager"
-        fetchpriority="high"
-      />
-    </div>
-  </section>
+  <header class="presentation">
+    <h1>Pas un journal de ML</h1>
+    <p>Textes politiques et sociologiques.</p>
+  </header>
 
-  <section class="cadre archives" id="textes" aria-labelledby="archives-titre">
-    <div class="archives-entete">
-      <h2 id="archives-titre">Les textes</h2>
-      {textes.length > 0 && (
-        <div class="filtres" data-filtres hidden role="group" aria-label="Filtrer par thème">
-          <button type="button" data-filtre="Tous" aria-controls="liste-textes" aria-pressed="true">Tous</button>
-          <button type="button" data-filtre="Politique" aria-controls="liste-textes" aria-pressed="false">Politique</button>
-          <button type="button" data-filtre="Sociologie" aria-controls="liste-textes" aria-pressed="false">Sociologie</button>
-        </div>
-      )}
-    </div>
+  <section class="archives" id="textes" aria-label="Les textes">
+    {categories.length > 1 && (
+      <div class="filtres" data-filtres hidden role="group" aria-label="Filtrer par thème">
+        <button type="button" data-filtre="Tous" aria-controls="liste-textes" aria-pressed="true">Tous</button>
+        {categories.map((categorie) => (
+          <button type="button" data-filtre={categorie} aria-controls="liste-textes" aria-pressed="false">
+            {categorie}
+          </button>
+        ))}
+      </div>
+    )}
     {textes.length === 0 ? (
       <p class="archives-vides">Aucun texte publié pour le moment.</p>
     ) : (
-      <>
-        <ul class="liste-textes" id="liste-textes">
-          {textes.map(({ id, data }) => (
-            <li class="ligne-texte" data-categorie={data.categorie}>
-              <article>
-                <p class="meta-texte">
-                  <span class="rubrique">{data.categorie}</span>
-                  {data.date && <time datetime={dateISO(data.date)}>{dateLisible(data.date)}</time>}
-                </p>
-                <h3><a href={lienSite(`textes/${id}/`)}>{data.titre}</a></h3>
-                <p class="resume-texte">{data.resume}</p>
-              </article>
-            </li>
-          ))}
-        </ul>
-        <p class="archives-vides" data-filtre-vide hidden role="status">Aucun texte dans ce thème.</p>
-      </>
+      <ul class="liste-textes" id="liste-textes" role="list">
+        {textes.map(({ id, data }) => (
+          <li class="ligne-texte" data-categorie={data.categorie}>
+            <article>
+              <p class="meta-texte">
+                <span>{data.categorie}</span>
+                {data.date && <time datetime={dateISO(data.date)}>{dateLisible(data.date)}</time>}
+              </p>
+              <h2><a href={lienSite(`textes/${id}/`)}>{data.titre}</a></h2>
+              <p class="resume-texte">{data.resume}</p>
+            </article>
+          </li>
+        ))}
+      </ul>
     )}
   </section>
 </Site>
 
 <script>
   const filtres = document.querySelector<HTMLElement>('[data-filtres]');
-  const aucunTexte = document.querySelector<HTMLElement>('[data-filtre-vide]');
 
-  if (filtres && aucunTexte) {
+  if (filtres) {
     const boutons = filtres.querySelectorAll<HTMLButtonElement>('[data-filtre]');
     const textes = document.querySelectorAll<HTMLLIElement>('#liste-textes > li');
 
     for (const bouton of boutons) {
       bouton.addEventListener('click', () => {
         const categorie = bouton.dataset.filtre;
-        let correspondances = 0;
-
         for (const texte of textes) {
           texte.hidden = categorie !== 'Tous' && texte.dataset.categorie !== categorie;
-          if (!texte.hidden) correspondances += 1;
         }
 
         for (const filtre of boutons) {
           filtre.setAttribute('aria-pressed', String(filtre === bouton));
         }
-        aucunTexte.hidden = correspondances > 0;
       });
     }
 

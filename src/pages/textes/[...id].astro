@@ -23,10 +23,10 @@ const { Content } = await render(texte);
 
 <Site titre={`${data.titre} · Pas un journal de ML`} description={data.resume}>
   <article class="lecture">
-    <a class="lien-nav retour-archives" href={lienSite('#textes')}><span aria-hidden="true">←</span> Tous les textes</a>
+    <a class="retour-archives" href={lienSite('#textes')}><span aria-hidden="true">←</span> Tous les textes</a>
     <header class="lecture-entete">
       <p class="meta-texte">
-        <span class="rubrique">{data.categorie}</span>
+        <span>{data.categorie}</span>
         {data.date && <time datetime={dateISO(data.date)}>{dateLisible(data.date)}</time>}
       </p>
       <h1>{data.titre}</h1>
@@ -35,5 +35,8 @@ const { Content } = await render(texte);
     <div class="prose">
       <Content />
     </div>
+    <footer class="lecture-pied">
+      <a href="#haut">Retour en haut</a>
+    </footer>
   </article>
 </Site>

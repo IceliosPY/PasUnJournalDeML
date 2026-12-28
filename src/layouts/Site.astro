@@ -1,9 +1,4 @@
 ---
-import '@fontsource/instrument-serif/latin-400.css';
-import '@fontsource/instrument-serif/latin-400-italic.css';
-import '@fontsource-variable/dm-sans';
-import '@fontsource-variable/dm-sans/wght-italic.css';
-import { lienSite } from '../lib/chemins';
 import '../styles/site.css';
 
 interface Props {
@@ -11,9 +6,8 @@ interface Props {
   description?: string;
 }
 
-const nom = 'Pas un journal de ML';
 const {
-  titre = nom,
+  titre = 'Pas un journal de ML',
   description = 'Les textes politiques et sociologiques de ML.',
 } = Astro.props;
 ---
@@ -24,27 +18,13 @@ const {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f5f2ea" />
+    <meta name="theme-color" content="#ffffff" />
     <title>{titre}</title>
   </head>
   <body id="haut">
     <a class="lien-evitement" href="#contenu">Aller au contenu</a>
-    <header class="en-tete">
-      <div class="cadre en-tete-interieur">
-        <a class="signature" href={lienSite()} aria-label={`${nom}, accueil`}>Pas un journal<span>.</span></a>
-        <nav aria-label="Navigation principale">
-          <a class="lien-nav" href={lienSite('#textes')}>Les textes <span aria-hidden="true">↘</span></a>
-        </nav>
-      </div>
-    </header>
     <main id="contenu" tabindex="-1">
       <slot />
     </main>
-    <footer class="pied">
-      <div class="cadre pied-interieur">
-        <a class="signature" href={lienSite()}>Pas un journal de ML<span>.</span></a>
-        <a class="lien-nav" href="#haut">Retour en haut <span aria-hidden="true">↑</span></a>
-      </div>
-    </footer>
   </body>
 </html>
