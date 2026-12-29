@@ -17,23 +17,19 @@ const categories = [...new Set(textes.map(({ data }) => data.categorie))].sort()
 <Site>
   <header class="presentation">
     <h1>position colon</h1>
-    <p>Textes politiques et sociologiques</p>
   </header>
 
-  <section class="archives" id="textes" aria-labelledby="titre-archives">
-    <div class="archives-entete">
-      <h2 id="titre-archives">Les textes</h2>
-      {categories.length > 1 && (
-        <div class="filtres" data-filtres hidden role="group" aria-label="Filtrer par thème">
-          <button type="button" data-filtre="Tous" aria-controls="liste-textes" aria-pressed="true">Tous</button>
-          {categories.map((categorie) => (
-            <button type="button" data-filtre={categorie} aria-controls="liste-textes" aria-pressed="false">
-              {categorie}
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
+  <section class="archives" id="textes" aria-label="Les textes">
+    {categories.length > 1 && (
+      <div class="filtres" data-filtres hidden role="group" aria-label="Filtrer par thème">
+        <button type="button" data-filtre="Tous" aria-controls="liste-textes" aria-pressed="true">Tous</button>
+        {categories.map((categorie) => (
+          <button type="button" data-filtre={categorie} aria-controls="liste-textes" aria-pressed="false">
+            {categorie}
+          </button>
+        ))}
+      </div>
+    )}
     {textes.length === 0 ? (
       <p class="archives-vides">Aucun texte publié pour le moment.</p>
     ) : (
@@ -42,13 +38,14 @@ const categories = [...new Set(textes.map(({ data }) => data.categorie))].sort()
           {textes.map(({ id, data }) => (
             <li class="ligne-texte" data-categorie={data.categorie}>
               <article>
-                <p class="meta-texte">
-                  <span>{data.categorie}</span>
-                  {data.date && <time datetime={dateISO(data.date)}>{dateLisible(data.date)}</time>}
-                </p>
-                <h3>
+                {data.date && (
+                  <p class="meta-texte">
+                    <time datetime={dateISO(data.date)}>{dateLisible(data.date)}</time>
+                  </p>
+                )}
+                <h2>
                   <a href={lienSite(`textes/${id}/`)}>{data.titre}<span class="fleche-texte" aria-hidden="true">&nbsp;→</span></a>
-                </h3>
+                </h2>
                 <p class="resume-texte">{data.resume}</p>
               </article>
             </li>

@@ -67,11 +67,6 @@ h1 {
 }
 
 .presentation {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.35rem 1.5rem;
   padding-block-end: 0.85rem;
   border-block-end: 1px solid var(--filet);
 }
@@ -80,37 +75,16 @@ h1 {
   font-size: clamp(1.6rem, 3.1vw, 2.35rem);
 }
 
-.presentation p {
-  margin: 0;
-  color: var(--secondaire);
-  font-size: 0.875rem;
-}
-
 .archives {
-  margin-block-start: clamp(1.75rem, 4vw, 3.25rem);
+  margin-block-start: clamp(1.5rem, 3vw, 2.75rem);
   scroll-margin-block-start: 1rem;
-}
-
-.archives-entete {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0 1.25rem;
-  padding-block-end: 0.55rem;
-  border-block-end: 1px solid var(--filet);
-}
-
-.archives-entete h2 {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 650;
 }
 
 .filtres {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.25rem;
+  margin-block-end: 1rem;
 }
 
 .filtres button {
@@ -140,7 +114,6 @@ h1 {
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
   align-items: start;
   gap: clamp(1.4rem, 4.5vw, 4rem);
-  padding-block-start: clamp(1.1rem, 3vw, 1.9rem);
 }
 
 .trame {
@@ -173,7 +146,7 @@ h1 {
 }
 
 .archives-vides {
-  margin: 1.1rem 0 0;
+  margin: 0;
   color: var(--secondaire);
 }
 
@@ -192,20 +165,24 @@ h1 {
   text-transform: uppercase;
 }
 
-.ligne-texte h3 {
-  margin: 0.6rem 0 0;
+.ligne-texte .meta-texte {
+  margin-block-end: 0.6rem;
+}
+
+.ligne-texte h2 {
+  margin: 0;
   font: 700 clamp(1.95rem, 3.9vw, 3.55rem)/1.07 var(--sans);
   letter-spacing: -0.045em;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
 
-.ligne-texte h3 a {
+.ligne-texte h2 a {
   text-decoration: none;
 }
 
-.ligne-texte h3 a:hover,
-.ligne-texte h3 a:focus-visible {
+.ligne-texte h2 a:hover,
+.ligne-texte h2 a:focus-visible {
   text-decoration: underline;
 }
 
