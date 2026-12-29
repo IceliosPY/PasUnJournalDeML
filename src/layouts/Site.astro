@@ -4,21 +4,23 @@ import '../styles/site.css';
 interface Props {
   titre?: string;
   description?: string;
+  lecture?: boolean;
 }
 
 const {
   titre = 'position colon',
   description = 'Textes politiques et sociologiques.',
+  lecture = false,
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang="fr" class:list={{ 'page-lecture': lecture }}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#101010" />
+    <meta name="theme-color" content={lecture ? '#f5f4f8' : '#101010'} />
     <title>{titre}</title>
     <slot name="head" />
   </head>

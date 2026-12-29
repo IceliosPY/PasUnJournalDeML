@@ -192,17 +192,102 @@ h1 {
   white-space: nowrap;
 }
 
-.resume-texte,
-.lecture-resume {
+.resume-texte {
   margin: 0.85rem 0 0;
   color: var(--secondaire);
   font: 400 clamp(1.08rem, 1.8vw, 1.28rem)/1.45 var(--serif);
   overflow-wrap: anywhere;
 }
 
+:root.page-lecture {
+  color-scheme: light;
+  --fond: #fff;
+  --texte: #222127;
+  --secondaire: #595563;
+  --filet: #dedbe4;
+  --accent-lecture: #4b396d;
+  --panneau: #f5f4f8;
+  --selection: #ebe6f3;
+}
+
+.page-lecture main {
+  width: 100%;
+  padding: 0;
+}
+
+.carnet {
+  display: grid;
+  grid-template-columns: clamp(14rem, 24vw, 21rem) minmax(0, 1fr);
+  min-block-size: 100dvh;
+}
+
+.carnet-explorateur {
+  position: sticky;
+  inset-block-start: 0;
+  align-self: start;
+  block-size: 100dvh;
+  overflow: auto;
+  padding: 1.25rem 1rem;
+  border-inline-end: 1px solid var(--filet);
+  background: var(--panneau);
+}
+
+.carnet-marque {
+  display: inline-block;
+  margin: 0 0.6rem;
+  font-size: 1.1rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.carnet-bascule {
+  display: none;
+}
+
+.carnet-rubrique {
+  margin: 1.75rem 0.6rem 0.45rem;
+  color: var(--secondaire);
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+.carnet-textes ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carnet-textes a {
+  display: block;
+  padding: 0.42rem 0.6rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.carnet-textes a:hover,
+.carnet-textes a[aria-current='page'] {
+  background: var(--selection);
+  color: var(--accent-lecture);
+}
+
+.carnet-textes a[aria-current='page'] {
+  font-weight: 650;
+}
+
+.carnet-textes .carnet-sections {
+  margin: 0.35rem 0 0.55rem 0.85rem;
+  padding-inline-start: 0.45rem;
+  border-inline-start: 1px solid var(--filet);
+  color: var(--secondaire);
+}
+
 .lecture {
-  max-inline-size: 44rem;
+  max-inline-size: 56rem;
   margin-inline: auto;
+  padding: clamp(1.75rem, 4vw, 3.5rem) var(--marge) 3rem;
 }
 
 .retour-archives,
@@ -220,6 +305,16 @@ h1 {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem 1rem;
+  padding: 0.8rem var(--marge);
+  border-block-end: 1px solid var(--filet);
+}
+
+.fil-lecture {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.65rem;
+  color: var(--secondaire);
+  font-size: 0.875rem;
 }
 
 .partage-bouton {
@@ -264,20 +359,62 @@ h1 {
   .trame {
     aspect-ratio: 1.55;
   }
+
+  .carnet {
+    display: block;
+  }
+
+  .carnet-explorateur {
+    position: static;
+    block-size: auto;
+    padding: 0.85rem var(--marge);
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--filet);
+  }
+
+  .carnet-marque {
+    margin: 0;
+  }
+
+  .carnet-bascule {
+    display: flex;
+    gap: 0.45rem;
+    align-items: center;
+    margin-block-start: 0.4rem;
+    padding: 0.35rem 0;
+    border: 0;
+    background: transparent;
+    color: var(--accent-lecture);
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+
+  .carnet-bascule:not([hidden])[aria-expanded='false'] + .carnet-textes {
+    display: none;
+  }
+
+  .carnet-rubrique {
+    margin-block-start: 0.75rem;
+  }
 }
 
 .lecture-entete {
-  margin-block: 1.8rem 1.6rem;
-  padding-block-end: 1.2rem;
-  border-block-end: 1px solid var(--filet);
+  margin-block-end: 1.5rem;
 }
 
 .lecture h1 {
-  margin-block-start: 0.45rem;
+  font-size: clamp(1.8rem, 3.1vw, 2.8rem);
+  line-height: 1.14;
+  text-wrap: pretty;
+}
+
+.lecture-entete .meta-texte {
+  margin-block-start: 0.65rem;
 }
 
 .prose {
-  font: 400 clamp(1.075rem, 2vw, 1.1875rem)/1.75 var(--serif);
+  font: 400 clamp(1rem, 1.6vw, 1.13rem)/1.72 var(--sans);
   overflow-wrap: anywhere;
 }
 
@@ -291,8 +428,13 @@ h1 {
 
 .prose :is(h2, h3, h4, h5, h6) {
   margin-block: 1.5em 0.4em;
-  font-weight: 400;
+  scroll-margin-block-start: 1rem;
+  font-weight: 650;
   line-height: 1.24;
+}
+
+.prose a {
+  color: var(--accent-lecture);
 }
 
 .prose h2 {

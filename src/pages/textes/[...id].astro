@@ -8,19 +8,27 @@ import { lienSite } from '../../lib/chemins';
 import { dateISO, dateLisible } from '../../lib/dates';
 
 export async function getStaticPaths() {
-  return (await getCollection('textes')).map((texte) => ({
+  const textes = await getCollection('textes');
+  const documents = textes
+    .map(({ id, data }) => ({ id, titre: data.titre }))
+    .sort((a, b) => a.titre.localeCompare(b.titre, 'fr'));
+
+  return textes.map((texte) => ({
     params: { id: texte.id },
-    props: { texte },
+    props: { texte, documents },
   }));
 }
 
 interface Props {
   texte: CollectionEntry<'textes'>;
+  documents: { id: string; titre: string }[];
 }
 
-const { texte } = Astro.props;
+const { texte, documents } = Astro.props;
 const { data } = texte;
-const { Content } = await render(texte);
+const { Content, headings } = await render(texte);
+const premierNiveau = Math.min(...headings.map(({ depth }) => depth));
+const sections = headings.filter(({ depth }) => depth === premierNiveau);
 const chemin = lienSite(`textes/${texte.id}/`);
 const site = Astro.site;
 const adresse = site ? new URL(chemin, site).href : chemin;
@@ -29,7 +37,7 @@ const vignette = site
   : undefined;
 ---
 
-<Site titre={`${data.titre} · position colon`} description={data.resume}>
+<Site titre={`${data.titre} · position colon`} description={data.resume} lecture>
   <Fragment slot="head">
     {site && vignette && (
       <>
@@ -45,34 +53,74 @@ const vignette = site
       </>
     )}
   </Fragment>
-  <article class="lecture">
-    <div class="lecture-navigation">
-      <a class="retour-archives" href={lienSite('#textes')}><span aria-hidden="true">←</span> Tous les textes</a>
-      <button type="button" class="partage-bouton" data-partage data-titre={data.titre} hidden>Copier le lien</button>
+  <div class="carnet">
+    <aside class="carnet-explorateur">
+      <a class="carnet-marque" href={lienSite()}>position colon</a>
+      <button type="button" class="carnet-bascule" aria-controls="carnet-textes" aria-expanded="false" data-carnet-bascule hidden>
+        Textes et sections <span aria-hidden="true">▾</span>
+      </button>
+      <nav class="carnet-textes" id="carnet-textes" aria-label="Textes et sections">
+        <p class="carnet-rubrique">Textes</p>
+        <ul role="list">
+          {documents.map((document) => {
+            const courant = document.id === texte.id;
+            return (
+              <li>
+                <a href={lienSite(`textes/${document.id}/`)} aria-current={courant ? 'page' : undefined}>
+                  {document.titre}
+                </a>
+                {courant && sections.length > 0 && (
+                  <ul class="carnet-sections" role="list">
+                    {sections.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
+                  </ul>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </aside>
+    <div class="carnet-document">
+      <div class="lecture-navigation">
+        <nav class="fil-lecture" aria-label="Fil d’Ariane">
+          <a class="retour-archives" href={lienSite('#textes')}>Tous les textes</a>
+          <span aria-hidden="true">/</span>
+          <span>{data.categorie}</span>
+        </nav>
+        <button type="button" class="partage-bouton" data-partage data-titre={data.titre} hidden>Copier le lien</button>
+      </div>
+      <article class="lecture">
+        <p class="partage-etat" role="status" data-partage-etat></p>
+        <label class="partage-adresse" data-partage-adresse hidden>
+          Lien de l’article
+          <input type="url" readonly value={adresse} />
+        </label>
+        <header class="lecture-entete">
+          <h1>{data.titre}</h1>
+          {data.date && (
+            <p class="meta-texte"><time datetime={dateISO(data.date)}>{dateLisible(data.date)}</time></p>
+          )}
+        </header>
+        <div class="prose">
+          <Content />
+        </div>
+        <footer class="lecture-pied">
+          <a href="#haut">Retour en haut</a>
+        </footer>
+      </article>
     </div>
-    <p class="partage-etat" role="status" data-partage-etat></p>
-    <label class="partage-adresse" data-partage-adresse hidden>
-      Lien de l’article
-      <input type="url" readonly value={adresse} />
-    </label>
-    <header class="lecture-entete">
-      <p class="meta-texte">
-        <span>{data.categorie}</span>
-        {data.date && <time datetime={dateISO(data.date)}>{dateLisible(data.date)}</time>}
-      </p>
-      <h1>{data.titre}</h1>
-      <p class="lecture-resume">{data.resume}</p>
-    </header>
-    <div class="prose">
-      <Content />
-    </div>
-    <footer class="lecture-pied">
-      <a href="#haut">Retour en haut</a>
-    </footer>
-  </article>
+  </div>
 </Site>
 
 <script>
+  const bascule = document.querySelector<HTMLButtonElement>('[data-carnet-bascule]');
+  if (bascule) {
+    bascule.hidden = false;
+    bascule.addEventListener('click', () => {
+      bascule.setAttribute('aria-expanded', String(bascule.getAttribute('aria-expanded') !== 'true'));
+    });
+  }
+
   const bouton = document.querySelector<HTMLButtonElement>('[data-partage]');
   const etat = document.querySelector<HTMLElement>('[data-partage-etat]');
   const adresse = document.querySelector<HTMLLabelElement>('[data-partage-adresse]');
