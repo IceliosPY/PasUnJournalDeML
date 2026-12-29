@@ -229,9 +229,50 @@ h1 {
 }
 
 .retour-archives,
+.partage-bouton,
+.partage-etat,
+.partage-adresse,
 .lecture-pied {
   color: var(--secondaire);
   font-size: 0.875rem;
+}
+
+.lecture-navigation {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+}
+
+.partage-bouton {
+  min-block-size: 1.75rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.partage-etat {
+  margin: 0;
+}
+
+.partage-adresse {
+  display: block;
+  margin-block-start: 0.5rem;
+}
+
+.partage-adresse input {
+  width: 100%;
+  margin-block-start: 0.3rem;
+  padding: 0.5rem;
+  border: 1px solid var(--filet);
+  background: var(--fond);
+  color: var(--texte);
+  font: inherit;
 }
 
 @media (max-width: 720px) {

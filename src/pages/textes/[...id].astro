@@ -1,6 +1,8 @@
 ---
+import { getImage } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
+import trame from '../../assets/trame.webp';
 import Site from '../../layouts/Site.astro';
 import { lienSite } from '../../lib/chemins';
 import { dateISO, dateLisible } from '../../lib/dates';
@@ -19,11 +21,40 @@ interface Props {
 const { texte } = Astro.props;
 const { data } = texte;
 const { Content } = await render(texte);
+const chemin = lienSite(`textes/${texte.id}/`);
+const site = Astro.site;
+const adresse = site ? new URL(chemin, site).href : chemin;
+const vignette = site
+  ? await getImage({ src: trame, width: 1200, height: 630, fit: 'cover', format: 'jpeg' })
+  : undefined;
 ---
 
 <Site titre={`${data.titre} · position colon`} description={data.resume}>
+  <Fragment slot="head">
+    {site && vignette && (
+      <>
+        <link rel="canonical" href={adresse} />
+        <meta property="og:type" content="article" />
+        <meta property="og:site_name" content="position colon" />
+        <meta property="og:locale" content="fr_FR" />
+        <meta property="og:title" content={data.titre} />
+        <meta property="og:description" content={data.resume} />
+        <meta property="og:url" content={adresse} />
+        <meta property="og:image" content={new URL(vignette.src, site).href} />
+        <meta property="og:image:alt" content="Trame abstraite en noir et blanc" />
+      </>
+    )}
+  </Fragment>
   <article class="lecture">
-    <a class="retour-archives" href={lienSite('#textes')}><span aria-hidden="true">←</span> Tous les textes</a>
+    <div class="lecture-navigation">
+      <a class="retour-archives" href={lienSite('#textes')}><span aria-hidden="true">←</span> Tous les textes</a>
+      <button type="button" class="partage-bouton" data-partage data-titre={data.titre} hidden>Copier le lien</button>
+    </div>
+    <p class="partage-etat" role="status" data-partage-etat></p>
+    <label class="partage-adresse" data-partage-adresse hidden>
+      Lien de l’article
+      <input type="url" readonly value={adresse} />
+    </label>
     <header class="lecture-entete">
       <p class="meta-texte">
         <span>{data.categorie}</span>
@@ -40,3 +71,40 @@ const { Content } = await render(texte);
     </footer>
   </article>
 </Site>
+
+<script>
+  const bouton = document.querySelector<HTMLButtonElement>('[data-partage]');
+  const etat = document.querySelector<HTMLElement>('[data-partage-etat]');
+  const adresse = document.querySelector<HTMLLabelElement>('[data-partage-adresse]');
+  const champ = adresse?.querySelector('input');
+
+  if (bouton && etat && adresse && champ) {
+    const url = new URL(champ.value, window.location.origin).href;
+    champ.value = url;
+
+    if (typeof navigator.share === 'function') bouton.textContent = 'Partager';
+    bouton.hidden = false;
+
+    bouton.addEventListener('click', async () => {
+      etat.textContent = '';
+      if (typeof navigator.share === 'function') {
+        try {
+          await navigator.share({ title: bouton.dataset.titre, url });
+          return;
+        } catch (erreur) {
+          if (erreur instanceof DOMException && erreur.name === 'AbortError') return;
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(url);
+        adresse.hidden = true;
+        etat.textContent = 'Lien copié.';
+      } catch {
+        adresse.hidden = false;
+        champ.focus();
+        champ.select();
+      }
+    });
+  }
+</script>
