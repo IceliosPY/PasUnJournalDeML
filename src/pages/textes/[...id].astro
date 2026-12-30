@@ -3,6 +3,7 @@ import { getImage } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import trame from '../../assets/trame.webp';
+import Parametres from '../../components/Parametres.astro';
 import Site from '../../layouts/Site.astro';
 import { lienSite } from '../../lib/chemins';
 import { dateISO, dateLisible } from '../../lib/dates';
@@ -87,7 +88,10 @@ const vignette = site
           <span aria-hidden="true">/</span>
           <span>{data.categorie}</span>
         </nav>
-        <button type="button" class="partage-bouton" data-partage data-titre={data.titre} hidden>Copier le lien</button>
+        <div class="lecture-actions">
+          <button type="button" class="partage-bouton" data-partage data-titre={data.titre} hidden>Copier le lien</button>
+          <Parametres />
+        </div>
       </div>
       <article class="lecture">
         <p class="partage-etat" role="status" data-partage-etat></p>

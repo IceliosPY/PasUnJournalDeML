@@ -1,0 +1,102 @@
+<details class="parametres" data-parametres hidden>
+  <summary>Paramètres</summary>
+  <fieldset>
+    <legend>Apparence</legend>
+    <label><input type="radio" name="theme" value="jour" /> Jour</label>
+    <label><input type="radio" name="theme" value="nuit" /> Nuit</label>
+  </fieldset>
+</details>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('[data-parametres]');
+  if (menu) {
+    const racine = document.documentElement;
+    const theme = racine.dataset.theme ?? (racine.classList.contains('page-lecture') ? 'jour' : 'nuit');
+    const choix = menu.querySelectorAll<HTMLInputElement>('input[name="theme"]');
+    const couleur = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+
+    for (const option of choix) {
+      option.checked = option.value === theme;
+      option.addEventListener('change', () => {
+        racine.dataset.theme = option.value;
+        if (couleur) couleur.content = getComputedStyle(racine).getPropertyValue('--fond').trim();
+        try {
+          localStorage.setItem('position-colon-theme', option.value);
+        } catch {
+          // Le choix reste utilisable même si le navigateur bloque le stockage.
+        }
+      });
+    }
+
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+    menu.hidden = false;
+  }
+</script>
+
+<style>
+  .parametres {
+    position: relative;
+    color: var(--texte);
+    font-size: 0.875rem;
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding-block: 0.35rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    width: 0.35rem;
+    height: 0.35rem;
+    border-block-end: 1px solid currentColor;
+    border-inline-end: 1px solid currentColor;
+    transform: translateY(-0.15rem) rotate(45deg);
+    content: '';
+  }
+
+  fieldset {
+    position: absolute;
+    z-index: 2;
+    inset-inline-end: 0;
+    inset-block-start: 100%;
+    min-inline-size: 9rem;
+    margin: 0;
+    padding: 0.4rem 0.65rem 0.55rem;
+    border: 1px solid var(--filet);
+    border-radius: 0.35rem;
+    background: var(--panneau);
+  }
+
+  legend {
+    padding-inline: 0.25rem;
+    color: var(--secondaire);
+    background: var(--panneau);
+    font-size: 0.8rem;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-block-size: 2rem;
+    cursor: pointer;
+  }
+
+  input {
+    margin: 0;
+    accent-color: var(--accent-lecture);
+  }
+</style>

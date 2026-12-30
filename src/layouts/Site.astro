@@ -21,6 +21,17 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content={lecture ? '#f5f4f8' : '#101010'} />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem('position-colon-theme');
+        if (theme === 'jour' || theme === 'nuit') {
+          document.documentElement.dataset.theme = theme;
+          document.querySelector('meta[name="theme-color"]').content = theme === 'jour' ? '#fff' : '#101010';
+        }
+      } catch {
+        // Le thème par défaut s’applique si le stockage est indisponible.
+      }
+    </script>
     <title>{titre}</title>
     <slot name="head" />
   </head>
